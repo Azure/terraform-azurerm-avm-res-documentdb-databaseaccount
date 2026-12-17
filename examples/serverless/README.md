@@ -33,10 +33,12 @@ locals {
 }
 
 module "regions" {
-  source  = "Azure/regions/azurerm"
-  version = "0.3.0"
+  source  = "Azure/avm-utl-regions/azurerm"
+  version = "0.15.0"
 
-  recommended_regions_only = true
+  location         = "westeurope"
+  enable_telemetry = false
+  is_recommended   = true
 }
 
 resource "random_integer" "region_index" {
@@ -128,9 +130,9 @@ Version: 0.2.0
 
 ### <a name="module_regions"></a> [regions](#module\_regions)
 
-Source: Azure/regions/azurerm
+Source: Azure/avm-utl-regions/azurerm
 
-Version: 0.3.0
+Version: 0.15.0
 
 <!-- markdownlint-disable-next-line MD041 -->
 ## Data Collection
