@@ -26,10 +26,12 @@ locals {
 }
 
 module "regions" {
-  source  = "Azure/regions/azurerm"
-  version = "0.3.0"
+  source  = "Azure/avm-utl-regions/azurerm"
+  version = "0.15.0"
 
-  recommended_regions_only = true
+  location         = "westeurope"
+  enable_telemetry = false
+  is_recommended   = true
 }
 
 resource "random_integer" "region_index" {
